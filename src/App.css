@@ -1,0 +1,892 @@
+/* --- 1. BASE & UTILITIES (DARK THEME VARIABLES) --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Dark Theme Palette */
+  --primary-color: #00bcd4; /* Cyan/Aqua - Bright accent color */
+  --secondary-color: #f0f0f0; /* Light secondary text/details */
+  --background-main: #121212; /* Deep dark background */
+  --background-elevated: #1e1e1e; /* Slightly lighter dark for components/cards */
+  --background-header-footer: #000000; /* Pure black for boundaries */
+  --text-primary: #ffffff; /* Pure white text for main content */
+  --text-secondary: #aaaaaa; /* Lighter text for context/info */
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); /* Stronger shadow for depth */
+  --border-radius: 8px;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--background-main);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+/* --- 2. LAYOUT STRUCTURE --- */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; 
+}
+
+main {
+  flex-grow: 1; 
+  padding: 25px 20px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* --- 3. HEADER & NAVIGATION (Header.jsx, Navbar.jsx) --- */
+.main-header {
+  background-color: var(--background-header-footer);
+  padding: 18px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+
+.main-header .logo a {
+  color: var(--primary-color);
+  font-size: 1.9em;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.main-nav a {
+  color: var(--text-secondary);
+  font-weight: 500;
+  padding: 5px 0;
+  transition: color 0.3s, border-bottom 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.main-nav a:hover,
+.main-nav a.active { 
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+}
+
+/* --- 4. FOOTER (Footer.jsx) --- */
+.main-footer {
+  background-color: var(--background-header-footer);
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9em;
+  margin-top: auto; 
+  border-top: 1px solid #333;
+}
+
+.main-footer .social-links a {
+  color: var(--text-secondary);
+  margin: 0 12px;
+}
+
+.main-footer .social-links a:hover {
+  color: var(--primary-color);
+}
+
+/* --- 5. PAGE SECTIONS (e.g., HomePage.jsx, AboutPage.jsx) --- */
+.page-section {
+  padding: 40px;
+  margin-bottom: 40px;
+  background: var(--background-elevated);
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  border: 1px solid #333;
+}
+
+.page-section h2 {
+  font-size: 2.5em;
+  color: var(--primary-color);
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #333;
+}
+.page-section p {
+    color: var(--text-secondary);
+}
+
+/* --- 6. HOME PAGE (HomePage.jsx) --- */
+.hero-section {
+    text-align: center;
+    padding: 80px 30px;
+    background-color: #252525; 
+    border-radius: var(--border-radius);
+    margin-bottom: 40px;
+    border: none;
+    box-shadow: 0 0 20px rgba(0, 188, 212, 0.1);
+}
+
+/* Profile Image */
+.profile-image-container {
+    margin-bottom: 30px; 
+}
+
+.profile-image {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--primary-color);
+    box-shadow: 0 0 15px rgba(0, 188, 212, 0.4); 
+    transition: transform 0.3s ease-in-out;
+}
+
+.profile-image:hover {
+    transform: scale(1.05);
+}
+
+/* Hero Text */
+.hero-section .greeting {
+    font-size: 1.2em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.hero-section .name-title {
+    font-size: 4em;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.hero-section .tagline {
+    font-size: 2em;
+    font-weight: 300;
+    color: var(--text-secondary);
+    margin-bottom: 35px;
+}
+
+.hero-section .description-summary {
+    color: var(--text-secondary);
+    font-size: 1.2em;
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+}
+
+/* CTA Buttons */
+.cta-buttons a {
+    padding: 15px 35px;
+    margin: 0 15px; 
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.cta-primary {
+    background-color: var(--primary-color);
+    color: var(--background-main);
+    border: 2px solid var(--primary-color);
+}
+.cta-primary:hover {
+    background-color: #0097a7;
+    border-color: #0097a7;
+}
+
+.cta-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+.cta-secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--background-main);
+}
+
+/* Quick About Section */
+.quick-about-section {
+    text-align: center;
+}
+.quick-about-section h3 {
+    color: var(--primary-color);
+    border-bottom: 2px solid #333;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+.quick-about-section p {
+    margin-bottom: 20px;
+}
+.link-text {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+.link-text:hover {
+    color: #0097a7;
+    text-decoration: underline;
+}
+
+/* --- 7. PROJECTS GRID (ProjectsPage.jsx) --- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+/* --- 8. CARD COMPONENT (Card.jsx) --- */
+.card {
+  background: #252525;
+  border: 1px solid #333;
+  border-radius: var(--border-radius);
+  padding: 25px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0, 188, 212, 0.2);
+}
+
+.card-title {
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.card-description {
+    color: var(--text-secondary);
+}
+
+.card-link {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* --- 9. SKILLS PAGE/SECTION (SkillsPage.jsx, SkillCard.jsx) --- */
+.skill-category {
+    background-color: #252525;
+    border: 1px solid #333;
+    box-shadow: var(--card-shadow);
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: var(--border-radius);
+}
+
+.skill-category h3 {
+    color: var(--text-primary);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+    display: inline-block;
+    font-size: 1.6em;
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill-card {
+    flex: 1 1 200px; 
+    background: #333333;
+    border-left: 5px solid var(--primary-color);
+    color: var(--text-primary);
+    padding: 15px;
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+.skill-card:hover {
+    background-color: #444444;
+}
+
+.skill-card h4 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+/* Skill Level Colors - High Contrast */
+.level-expert { color: #5cb85c; font-weight: 700; }
+.level-advanced { color: #f0ad4e; font-weight: 700; }
+.level-proficient { color: #5bc0de; font-weight: 700; }
+.level-intermediate { color: #f0ad4e; font-weight: 700; } 
+
+
+/* --- 10. CONTACT PAGE (ContactPage.jsx) --- */
+.contact-form {
+    max-width: 650px;
+    margin: 30px auto 0;
+    background-color: #252525;
+    padding: 30px;
+    border: 1px solid #333;
+    border-radius: var(--border-radius);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    color: var(--text-primary);
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    background-color: #333;
+    color: var(--text-primary);
+    border: 1px solid #555;
+    width: 100%;
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.submit-button {
+    background-color: var(--primary-color);
+    color: var(--background-main);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+
+.submit-button:hover {
+    background-color: #0097a7;
+}
+
+/* --- 11. RESPONSIVENESS (Mobile View) --- */
+@media (max-width: 768px) {
+    .main-header {
+        padding: 15px 20px;
+        flex-direction: column;
+    }
+    .main-nav ul {
+        margin-top: 15px;
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .hero-section {
+        padding: 60px 20px;
+    }
+    .hero-section .name-title {
+        font-size: 3em;
+    }
+    .cta-buttons a {
+        display: block;
+        width: 90%; 
+        margin: 10px auto;
+    }
+    .profile-image {
+        width: 150px;
+        height: 150px;
+    }
+    .skill-card {
+        flex: 1 1 100%; /* Stack skills vertically on small screens */
+    }
+}
+/* --- 8. CARD COMPONENT (Glassmorphism & Blue Glow) --- */
+
+/* ... existing card styles (.card, .card:hover) ... */
+
+/* New: Project Image Container Styling */
+.project-image-container {
+    width: calc(100% + 60px); /* 100% + padding 30px on each side (for visual edge-to-edge look) */
+    height: 200px;
+    margin: -30px -30px 20px -30px; /* Pull the image to the card edges, then margin-bottom */
+    overflow: hidden;
+    border-top-left-radius: var(--border-radius);
+    border-top-right-radius: var(--border-radius);
+}
+
+.project-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image covers the area without distortion */
+    display: block;
+    transition: transform 0.4s ease; /* For hover zoom effect */
+}
+
+.card:hover .project-image {
+    transform: scale(1.05); /* Slight zoom on hover for visual appeal */
+}
+
+/* ... rest of the card styles (.card-title, .project-tags, etc.) ... */
+/* --- 10. CONTACT PAGE (SIMPLE MODERN DESIGN - as requested by user) --- */
+
+.simple-contact-design {
+    /* Use the standard page section padding/background */
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contact-intro-simple {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--text-secondary);
+}
+
+.contact-flex-container {
+    display: flex;
+    gap: 50px;
+    align-items: flex-start; /* Aligns content to the top */
+}
+
+/* 1. Form Styles */
+.simple-contact-form {
+    flex: 2; /* Form takes up more space (approx 66%) */
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    border: 1px solid var(--border-color, #333);
+    border-radius: var(--border-radius, 8px);
+    background-color: var(--background-elevated, #1f1f1f);
+}
+
+.form-group-simple {
+    margin-bottom: 20px;
+}
+
+.form-group-simple label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--primary-color, #00BFFF); /* Primary color for labels */
+}
+
+.form-group-simple input,
+.form-group-simple textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background-color: #303030;
+    color: var(--text-primary, #fff);
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.form-group-simple input:focus,
+.form-group-simple textarea:focus {
+    border-color: var(--primary-color, #00BFFF);
+    outline: none;
+}
+
+.simple-submit-button {
+    background-color: var(--primary-color, #00BFFF);
+    color: var(--background-main, #121212);
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+
+.simple-submit-button:hover {
+    background-color: var(--primary-dark, #0099cc);
+}
+
+/* 2. Contact Details Styles */
+.simple-contact-details {
+    flex: 1; /* Details take up less space (approx 33%) */
+    padding: 30px 0 0 0;
+}
+
+.simple-contact-details h3 {
+    color: var(--text-primary, #fff);
+    font-size: 1.4em;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--primary-color, #00BFFF);
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.contact-detail-simple {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.contact-detail-simple .icon {
+    font-size: 1.2em;
+    margin-right: 15px;
+    color: var(--primary-color, #00BFFF);
+}
+
+.contact-detail-simple p, 
+.contact-detail-simple a {
+    color: var(--text-secondary, #ccc);
+    text-decoration: none;
+    transition: color 0.3s;
+    margin: 0;
+}
+
+.contact-detail-simple a:hover {
+    color: var(--primary-color, #00BFFF);
+}
+
+/* Social Links */
+.social-links-simple {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.social-link-simple {
+    display: flex;
+    align-items: center;
+    color: var(--text-primary, #fff);
+    background-color: #333;
+    padding: 8px 15px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.social-link-simple .icon {
+    font-size: 1.1em;
+    margin-right: 8px;
+    color: var(--primary-color, #00BFFF);
+}
+
+.social-link-simple:hover {
+    background-color: var(--primary-color, #00BFFF);
+    color: var(--background-main, #121212);
+}
+.social-link-simple:hover .icon {
+    color: var(--background-main, #121212);
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .contact-flex-container {
+        flex-direction: column; /* Stack vertically on small screens */
+    }
+    .simple-contact-details {
+        padding: 20px 0 0 0;
+        border-top: 1px solid #333;
+        margin-top: 20px;
+        text-align: center;
+    }
+    .simple-contact-details h3 {
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .contact-detail-simple {
+        justify-content: center;
+    }
+    .social-links-simple {
+        justify-content: center;
+    }
+}
+
+/* --- 12. ABOUT ME PAGE STYLING (ATTRACTIVE CARD LAYOUT) --- */
+
+.about-card-layout {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about-card-layout h2 {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    color: var(--primary-color, #00BFFF);
+    font-size: 1.4em;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* --- Main Objective Card --- */
+.about-main-card {
+    background: var(--background-elevated, #1f1f1f);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    margin: 0 auto 50px auto;
+    max-width: 900px;
+    text-align: left;
+    border: 1px solid #333; /* Subtle border */
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 10px;
+}
+
+.header-icon {
+    font-size: 2em;
+    margin-right: 15px;
+    color: var(--primary-color, #00BFFF);
+}
+
+.objective-text {
+    font-size: 1.05em;
+    line-height: 1.7;
+    color: var(--text-secondary, #ccc);
+}
+
+.focus-summary {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px dashed #555;
+    font-size: 0.9em;
+    color: #aaa;
+}
+.focus-summary p {
+    margin: 5px 0;
+}
+.focus-summary strong {
+    color: var(--primary-color);
+}
+
+/* --- Education Cards Wrapper --- */
+.education-cards-wrapper {
+    text-align: center;
+    padding-top: 30px;
+}
+.education-cards-wrapper .section-title {
+    font-size: 1.6em;
+    margin-bottom: 30px;
+    display: block; /* Ensures border spans full width if needed */
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+
+/* Individual Education Card */
+.education-card {
+    display: inline-block;
+    vertical-align: top;
+    width: 30%; /* Adjust width to fit 3 in a row */
+    min-width: 280px;
+    margin: 15px;
+    padding: 25px;
+    background: #252525;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, background 0.3s;
+    text-align: center;
+    border: 1px solid #444;
+}
+
+.education-card:hover {
+    transform: translateY(-5px);
+    background: #2b2b2b;
+    border-color: var(--primary-color);
+}
+
+.card-year {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.card-title {
+    font-size: 1em;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.card-detail {
+    font-size: 0.9em;
+    color: var(--text-secondary);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 960px) {
+    .education-card {
+        width: 45%; /* Two cards per row */
+    }
+}
+
+@media (max-width: 650px) {
+    .about-main-card {
+        padding: 20px;
+    }
+    .education-card {
+        width: 90%; /* One card per row on mobile */
+        margin: 10px auto;
+    }
+    .education-cards-wrapper .section-title {
+        text-align: center;
+        padding: 0 20px 10px 20px;
+    }
+}
+/* --- 13. EXPERIENCE PAGE STYLING (Card Layout - Stylish) --- */
+
+.experience-card-layout {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.experience-card-layout h2 {
+    margin-bottom: 20px;
+}
+
+.experience-intro {
+    color: var(--text-secondary);
+    margin-bottom: 50px;
+}
+
+.experience-cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.experience-card {
+    flex: 1 1 45%; /* Allows two cards per row on larger screens */
+    min-width: 300px;
+    background: var(--background-elevated, #1f1f1f);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: left;
+    
+    /* Attractive 3D Border Effect */
+    border: 1px solid var(--border-color, #444);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.experience-card:hover {
+    transform: translateY(-8px); /* Lift effect */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+    border-color: var(--primary-color, #00BFFF);
+}
+
+.card-header-exp {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 2px solid rgba(0, 191, 255, 0.2);
+    padding-bottom: 15px;
+}
+
+.card-icon {
+    font-size: 1.8em;
+    margin-right: 15px;
+    color: var(--primary-color, #00BFFF);
+}
+
+.card-header-exp h3 {
+    flex-grow: 1; /* Pushes badge to the right */
+    color: var(--text-primary);
+    font-size: 1.4em;
+    margin: 0;
+}
+
+.duration-badge {
+    background: var(--primary-color);
+    color: var(--background-main);
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    font-weight: 700;
+}
+
+.company-info-exp {
+    font-size: 1em;
+    color: #aaa;
+    margin-bottom: 20px;
+}
+.company-info-exp .company-name {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.responsibilities-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.responsibilities-list li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+    font-size: 0.95em;
+}
+
+.responsibilities-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.certification-note {
+    font-size: 0.8em;
+    color: #888;
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px dashed #555;
+}
+
+/* Future/Placeholder Card Styling */
+.future-card-style {
+    opacity: 0.8;
+    border: 1px dashed #555;
+    background: #181818;
+    cursor: default;
+}
+.future-card-style:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: #555;
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .experience-card {
+        flex: 1 1 100%; /* Full width on mobile */
+        min-width: unset;
+    }
+    .card-header-exp {
+        flex-wrap: wrap; /* Allow wrapping on small screen */
+    }
+    .duration-badge {
+        margin-top: 10px; 
+    }
+}
